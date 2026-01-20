@@ -16,8 +16,8 @@ try {
 }
 
 // Initialize UI
-initTheme();
 injectIcons(); // Inject SVGs
+initTheme();
 toggleSendButton();
 initChips();
 initUserMenu(); 

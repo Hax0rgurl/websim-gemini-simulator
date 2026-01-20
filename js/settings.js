@@ -12,12 +12,18 @@ export function initTheme() {
 }
 
 function updateThemeIcon() {
+    if (!elements.themeToggleBtn) return;
     const sunIcon = elements.themeToggleBtn.querySelector('.sun-icon');
     const moonIcon = elements.themeToggleBtn.querySelector('.moon-icon');
+    
+    if (!sunIcon || !moonIcon) return;
+
     if (document.body.classList.contains('light-mode')) {
-        sunIcon.classList.add('hidden'); moonIcon.classList.remove('hidden');
+        sunIcon.classList.add('hidden'); 
+        moonIcon.classList.remove('hidden');
     } else {
-        sunIcon.classList.remove('hidden'); moonIcon.classList.add('hidden');
+        sunIcon.classList.remove('hidden'); 
+        moonIcon.classList.add('hidden');
     }
 }
 

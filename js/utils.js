@@ -1,5 +1,30 @@
 import { state } from './state.js';
 import { elements } from './dom.js';
+import { ICONS } from './icons.js';
+
+export function injectIcons() {
+    document.querySelectorAll('[data-icon]').forEach(el => {
+        const iconKey = el.getAttribute('data-icon');
+        // Handle special case for theme toggle dual icon
+        if (iconKey === "sun|moon") {
+             if (el.children.length === 0) {
+                 el.innerHTML = ICONS.sun + ICONS.moon;
+             }
+        } else if (ICONS[iconKey]) {
+            if (el.tagName === 'BUTTON' && el.innerText.trim().length > 0) {
+                 // button with text, prepend icon
+                 if (!el.querySelector('svg')) {
+                     const span = document.createElement('span');
+                     span.innerHTML = ICONS[iconKey];
+                     span.style.display = 'flex';
+                     el.prepend(span);
+                 }
+            } else {
+                 el.innerHTML = ICONS[iconKey];
+            }
+        }
+    });
+}
 
 export function scrollToBottom() {
     elements.chatScrollArea.scrollTop = elements.chatScrollArea.scrollHeight;
@@ -78,7 +103,7 @@ export function appendMessage(sender, text, attachment = null, skipLog = false) 
             const fileDiv = document.createElement('div');
             fileDiv.className = 'file-attachment';
             fileDiv.innerHTML = `
-                <svg class="file-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="#e3e3e3"><path d="M240-80q-33 0-56.5-23.5T160-160v-640q0-33 23.5-56.5T240-880h320l240 240v480q0 33-23.5 56.5T720-80H240Zm280-520v-200H240v640h480v-440H520ZM240-800v200-200 640-640Z"/></svg>
+                ${ICONS.file}
                 <div class="file-info">
                     <span class="file-name">${attachment.name}</span>
                     <span class="file-type">File</span>

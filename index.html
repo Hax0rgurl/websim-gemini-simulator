@@ -16,9 +16,7 @@
         <!-- Header Section with separated Action Bar -->
         <div class="header-section">
             <header class="top-bar">
-                <div class="menu-icon" id="menu-btn">
-                    <svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 -960 960 960" width="24"><path d="M480-160q-33 0-56.5-23.5T400-240q0-33 23.5-56.5T480-320q33 0 56.5 23.5T560-240q0 33-23.5 56.5T480-160Zm0-240q-33 0-56.5-23.5T400-480q0-33 23.5-56.5T480-560q33 0 56.5 23.5T560-480q0 33-23.5 56.5T480-400Zm0-240q-33 0-56.5-23.5T400-720q0-33 23.5-56.5T480-800q33 0 56.5 23.5T560-720q0 33-23.5 56.5T480-640Z"/></svg>
-                </div>
+                <div class="menu-icon" id="menu-btn" data-icon="menu"></div>
                 <div class="logo-area">
                     <span class="gemini-text">Gemini</span>
                     <div class="connection-status" title="Simulator Engine: Gemini 1.5 Pro">
@@ -26,9 +24,7 @@
                         <span class="status-text">Live</span>
                     </div>
                 </div>
-                <div class="icon-btn" id="settings-btn" title="Settings">
-                    <svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 -960 960 960" width="24"><path d="m370-80-16-128q-13-5-24.5-12T307-235l-119 50L78-375l103-78q-1-7-1-13.5v-27q0-6.5 1-13.5L78-585l110-190 119 50q11-8 23-15t24-12l16-128h220l16 128q13 5 24.5 12t22.5 15l119-50 110 190-103 78q1 7 1 13.5v27q0 6.5-1 13.5l103 78-110 190-119-50q-11 8-23 15t-24 12l-16 128H370Zm112-260q58 0 99-41t41-99q0-58-41-99t-99-41q-59 0-99.5 41T342-480q0 58 40.5 99t99.5 41Zm0-80q-25 0-42.5-17.5T422-480q0-25 17.5-42.5T480-540q25 0 42.5 17.5T540-480q0 25-17.5 42.5T480-420Z"/></svg>
-                </div>
+                <div class="icon-btn" id="settings-btn" title="Settings" data-icon="settings"></div>
                 <div class="profile-icon">
                     <!-- User avatar (Simulated Player's account) -->
                     <div class="avatar-circle">G</div>
@@ -73,17 +69,11 @@
         <!-- Bottom Input Area -->
         <footer class="input-area">
             <div class="input-container">
-                <div class="action-button" id="upload-btn" title="Upload File">
-                    <svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 -960 960 960" width="24"><path d="M440-320v-326L336-542l-56-58 200-200 200 200-56 58-104-104v326h-80ZM240-160q-33 0-56.5-23.5T160-240v-120h80v120h480v-120h80v120q0 33-23.5 56.5T720-160H240Z"/></svg>
-                </div>
+                <div class="action-button" id="upload-btn" title="Upload File" data-icon="upload"></div>
                 <input type="file" id="file-input" hidden>
                 <input type="text" id="user-input" placeholder="Reply as Gemini..." autocomplete="off">
-                <div class="action-button" id="mic-btn">
-                    <svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 -960 960 960" width="24"><path d="M480-400q-50 0-85-35t-35-85v-240q0-50 35-85t85-35q50 0 85 35t35 85v240q0 50-35 85t-85 35Zm0-240Zm-40 520v-123q-104-14-172-93t-68-184h80q0 83 58.5 141.5T480-320q83 0 141.5-58.5T680-520h80q0 105-68 184t-172 93v123h-80Z"/></svg>
-                </div>
-                <button class="send-button hidden" id="send-btn">
-                    <svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 -960 960 960" width="24" fill="#000"><path d="M120-160v-640l760 320-760 320Zm80-120 474-200-474-200v140l240 60-240 60v140Zm0 0v-400 400Z"/></svg>
-                </button>
+                <div class="action-button" id="mic-btn" data-icon="mic"></div>
+                <button class="send-button hidden" id="send-btn" data-icon="send"></button>
             </div>
         </footer>
     </div>
@@ -93,9 +83,7 @@
         <div class="modal-container create-user-container">
             <div class="modal-header">
                 <h3 id="create-user-modal-title">Create Custom User</h3>
-                <button id="close-create-user-btn" class="icon-btn">
-                    <svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 -960 960 960" width="24"><path d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"/></svg>
-                </button>
+                <button id="close-create-user-btn" class="icon-btn" data-icon="close"></button>
             </div>
             <div class="create-user-content">
                 <div class="input-group">
@@ -155,9 +143,7 @@
         <div class="modal-container">
             <div class="modal-header">
                 <h3>Select User</h3>
-                <button id="close-modal-btn" class="icon-btn">
-                    <svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 -960 960 960" width="24"><path d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"/></svg>
-                </button>
+                <button id="close-modal-btn" class="icon-btn" data-icon="close"></button>
             </div>
             <div id="user-list" class="user-list">
                 <!-- Users injected here -->
@@ -175,29 +161,23 @@
         <div class="modal-container settings-container">
             <div class="modal-header">
                 <h3>Settings</h3>
-                <button id="close-settings-btn" class="icon-btn">
-                    <svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 -960 960 960" width="24"><path d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"/></svg>
-                </button>
+                <button id="close-settings-btn" class="icon-btn" data-icon="close"></button>
             </div>
             <div class="settings-content">
                 <div class="setting-item">
                     <span>Appearance</span>
-                    <button id="theme-toggle-btn" class="theme-toggle-btn" title="Toggle Light/Dark Mode">
-                        <!-- Sun Icon (Default for dark mode switch to light) or Moon -->
-                        <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 -960 960 960" width="24"><path d="M480-280q-83 0-141.5-58.5T280-480q0-83 58.5-141.5T480-680q83 0 141.5 58.5T680-480q0 83-58.5 141.5T480-280Zm0-400q17 0 28.5-11.5T520-720v-80q0-17-11.5-28.5T480-840q-17 0-28.5 11.5T440-800v80q0 17 11.5 28.5T480-680Zm-200 80q12-12 12-28t-12-28l-56-56q-12-12-28-12t-28 12q-12 12-12 28t12 28l56 56q12 12 28 12t28-12Zm400 0q12 12 28 12t28-12l56-56q12-12 12-28t-12-28q-12-12-28-12t-28 12l-56 56q-12 12-12 28t12 28Zm-400 400q-12-12-28-12t-28 12l-56 56q-12 12-12 28t12 28q12 12 28 12t28-12l56-56q12-12 12-28t-12-28Zm400 0q-12 12-12 28t12 28l56 56q12 12 28 12t28-12q12-12 12-28t-12-28l-56-56q-12-12-28-12t-28 12ZM480-120q-17 0-28.5-11.5T440-160v-80q0-17 11.5-28.5T480-280q17 0 28.5 11.5T520-240v80q0 17-11.5 28.5T480-120ZM200-440H120q-17 0-28.5-11.5T80-480q0-17 11.5-28.5T120-520h80q17 0 28.5 11.5T240-480q0 17-11.5 28.5T200-440Zm760-40q0 17-11.5 28.5T920-440h-80q-17 0-28.5-11.5T800-480q0-17 11.5-28.5T840-520h80q17 0 28.5 11.5T960-480Z"/></svg>
-                        <svg class="moon-icon hidden" xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 -960 960 960" width="24"><path d="M480-120q-150 0-255-105T120-480q0-150 105-255t255-105q14 0 27.5 1t26.5 3q-41 29-65.5 75.5T444-660q0 90 63 153t153 63q55 0 101-24.5t75-65.5q2 13 3 26.5t1 27.5q0 150-105 255T480-120Z"/></svg>
-                    </button>
+                    <button id="theme-toggle-btn" class="theme-toggle-btn" title="Toggle Light/Dark Mode" data-icon="sun|moon"></button>
                 </div>
                 <div class="setting-item" id="open-language-btn" style="cursor: pointer;">
                     <span>Language</span>
                     <div style="display:flex; align-items:center; gap:8px;">
                         <span id="current-language-name" style="font-size:14px; color:var(--text-secondary);">English</span>
-                        <svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 -960 960 960" width="24" fill="var(--text-secondary)"><path d="M504-480 320-664l56-56 240 240-240 240-56-56 184-184Z"/></svg>
+                        <div data-icon="language"></div>
                     </div>
                 </div>
                 <div class="setting-item" id="open-saved-chats-btn" style="cursor: pointer;">
                     <span>Saved Chats</span>
-                    <svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 -960 960 960" width="24" fill="var(--text-secondary)"><path d="M480-160q-134 0-227-93t-93-227q0-134 93-227t227-93q69 0 132 28.5T720-690v-110h80v280H520v-80h168q-38-60-97-96t-111-36q-100 0-170 70.5T240-480q0 100 70 170t170 70q77 0 139-44t87-116h84q-28 106-114 173t-196 67Z"/></svg>
+                    <div data-icon="saved"></div>
                 </div>
                 <div class="setting-item">
                     <span>Engine</span>
@@ -212,9 +192,7 @@
         <div class="modal-container saved-chats-container" style="height: 80vh;">
             <div class="modal-header">
                 <h3>Saved Chats</h3>
-                <button id="close-saved-chats-btn" class="icon-btn">
-                    <svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 -960 960 960" width="24"><path d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"/></svg>
-                </button>
+                <button id="close-saved-chats-btn" class="icon-btn" data-icon="close"></button>
             </div>
             
             <div class="save-current-section" style="margin-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 16px;">
@@ -237,9 +215,7 @@
         <div class="modal-container language-container" style="height: 80vh; max-height: 80vh;">
             <div class="modal-header">
                 <h3>Select Language</h3>
-                <button id="close-language-btn" class="icon-btn">
-                    <svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 -960 960 960" width="24"><path d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"/></svg>
-                </button>
+                <button id="close-language-btn" class="icon-btn" data-icon="close"></button>
             </div>
             <div class="search-bar-container" style="margin-bottom: 12px;">
                 <input type="text" id="language-search" placeholder="Search language..." autocomplete="off">
@@ -253,9 +229,7 @@
     <!-- Community Page -->
     <div id="community-page" class="community-page hidden">
         <div class="community-header">
-            <button id="back-from-community" class="icon-btn">
-                <svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 -960 960 960" width="24"><path d="m313-440 224 224-57 56-320-320 320-320 57 56-224 224h487v80H313Z"/></svg>
-            </button>
+            <button id="back-from-community" class="icon-btn" data-icon="back"></button>
             <h2>Community</h2>
             <div style="width: 32px;"></div> <!-- Spacer -->
         </div>
@@ -269,20 +243,15 @@
             <div class="upload-section-container">
                 <div class="upload-section-header">
                     <h3>Upload A Thing</h3>
-                    <button id="toggle-upload-section" class="icon-btn">
-                        <!-- Up Arrow initially (open) -->
-                        <svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 -960 960 960" width="24"><path d="M480-528 296-344l-56-56 240-240 240 240-56 56-184-184Z"/></svg>
-                    </button>
+                    <button id="toggle-upload-section" class="icon-btn" data-icon="upload_up"></button>
                 </div>
                 
                 <div id="upload-form-wrapper" class="upload-form-wrapper">
                     <div class="upload-buttons">
-                        <button id="comm-upload-img-btn" class="upload-type-btn">
-                            <svg xmlns="http://www.w3.org/2000/svg" height="20" viewBox="0 -960 960 960" width="20"><path d="M200-120q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h560q33 0 56.5 23.5T840-760v560q0 33-23.5 56.5T760-120H200Zm0-80h560v-560H200v560Zm40-80h480L570-480 450-320l-90-120-120 160Zm-40 80v-560 560Z"/></svg>
+                        <button id="comm-upload-img-btn" class="upload-type-btn" data-icon="upload_img">
                             Upload Image
                         </button>
-                        <button id="comm-upload-vid-btn" class="upload-type-btn">
-                             <svg xmlns="http://www.w3.org/2000/svg" height="20" viewBox="0 -960 960 960" width="20"><path d="M160-160q-33 0-56.5-23.5T80-240v-480q0-33 23.5-56.5T160-800h640q33 0 56.5 23.5T880-720v480q0 33-23.5 56.5T880-160H160Zm0-80h640v-480H160v480Zm0 0v-480 480Zm280-240L320-360v-240l120 120 120 120Z"/></svg>
+                        <button id="comm-upload-vid-btn" class="upload-type-btn" data-icon="upload_vid">
                             Upload Video
                         </button>
                     </div>
@@ -305,9 +274,7 @@
 
             <div id="profile-view" class="profile-view hidden">
                 <div class="profile-header-card">
-                    <button id="close-profile-btn" class="icon-btn" style="position: absolute; top: 10px; left: 10px;">
-                        <svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 -960 960 960" width="24"><path d="m313-440 224 224-57 56-320-320 320-320 57 56-224 224h487v80H313Z"/></svg>
-                    </button>
+                    <button id="close-profile-btn" class="icon-btn" style="position: absolute; top: 10px; left: 10px;" data-icon="back"></button>
                     <img id="profile-view-avatar" src="" alt="Avatar">
                     <h3 id="profile-view-username">Username</h3>
                 </div>

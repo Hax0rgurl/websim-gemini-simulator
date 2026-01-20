@@ -1,0 +1,49 @@
+/* Intro Overlay */
+.intro-overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background-color: #000;
+    z-index: 9999;
+    display: flex; align-items: center; justify-content: center;
+    transition: opacity 1s ease-out;
+}
+
+.intro-content {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    width: 100%; height: 100%; position: relative; text-align: center;
+}
+
+#intro-text-1 {
+    font-size: 4rem; font-weight: 700; color: #fff;
+    opacity: 0; transform: translateY(20px);
+    transition: opacity 0.8s, transform 0.8s;
+    margin-bottom: 10px; position: relative; z-index: 30;
+}
+
+#intro-text-2 {
+    font-size: 1.5rem; color: #fff;
+    opacity: 0; transform: translateY(20px);
+    transition: opacity 0.8s, transform 0.8s;
+    position: relative; z-index: 30;
+}
+
+.intro-visuals {
+    position: relative; width: 100%; height: 250px;
+    display: flex; align-items: center; justify-content: center;
+    margin-top: 60px;
+}
+
+#intro-explosion {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%; max-width: 400px; height: auto;
+    object-fit: contain; opacity: 0; pointer-events: none; z-index: 20;
+}
+
+#intro-logo {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 200px; opacity: 0; transition: opacity 1s; z-index: 10;
+}
+
+.visible-intro { opacity: 1 !important; }
+#intro-text-1.visible-intro, #intro-text-2.visible-intro { transform: translateY(0) !important; }

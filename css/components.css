@@ -1,0 +1,82 @@
+.action-button {
+    padding: 8px;
+    cursor: pointer;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+}
+
+.action-button:hover { background-color: rgba(255,255,255,0.1); }
+
+.send-button {
+    background-color: #a8c7fa;
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    margin-left: 8px;
+    transition: transform 0.2s;
+}
+
+.send-button svg { fill: #000; }
+.send-button:active { transform: scale(0.9); }
+
+.community-btn, .create-user-header-btn {
+    color: #000;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    white-space: nowrap;
+}
+
+.community-btn { background: linear-gradient(135deg, #a4f6a5 0%, #4caf50 100%); }
+.community-btn:hover { transform: scale(1.05); box-shadow: 0 0 10px rgba(76, 175, 80, 0.3); }
+
+.action-btn-primary {
+    background-color: var(--accent-blue);
+    color: #fff;
+    border: none;
+    padding: 0 20px;
+    border-radius: 8px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+.light-mode .action-btn-primary { color: #fff; }
+.action-btn-primary:hover { opacity: 0.9; }
+
+.action-btn-secondary {
+    background-color: var(--surface-color);
+    border: 1px solid var(--text-secondary);
+    color: var(--text-primary);
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+.action-btn-secondary:hover { background-color: rgba(255,255,255,0.05); }
+.light-mode .action-btn-secondary:hover { background-color: rgba(0,0,0,0.05); }
+
+.icon-btn {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.icon-btn:hover { background-color: rgba(255,255,255,0.1); }

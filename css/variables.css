@@ -1,0 +1,24 @@
+:root {
+    --bg-color: #131314;
+    --surface-color: #1e1f20;
+    --text-primary: #e3e3e3;
+    --text-secondary: #c4c7c5;
+    --accent-blue: #a8c7fa;
+    --user-bubble: #282a2c; /* Slightly lighter than bg */
+    --gemini-bubble-bg: #000000;
+    --gemini-bubble-text: #ffffff;
+    --input-bg: #1e1f20;
+    --gemini-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+}
+
+body.light-mode {
+    --bg-color: #ffffff;
+    --surface-color: #f0f4f9;
+    --text-primary: #1f1f1f;
+    --text-secondary: #444746;
+    --accent-blue: #0b57d0;
+    --user-bubble: #e3e3e3;
+    --gemini-bubble-bg: #ffffff;
+    --gemini-bubble-text: #000000;
+    --input-bg: #f0f4f9;
+}

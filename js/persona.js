@@ -36,7 +36,13 @@ export function getBaseInstructions(currentYear, customPersonaContext = null) {
         VARIETY: Be unpredictable. Sometimes be happy, sometimes grumpy, sometimes confused. Don't just be a "request machine".`;
         
     if (customPersonaContext) {
-        baseInstructions += `\n- PERSONA INSTRUCTIONS: ${customPersonaContext}`;
+        // If it looks like a rich profile with newlines, treat it as a full dossier
+        if (customPersonaContext.includes("FULL NAME:") || customPersonaContext.includes("BACKGROUND:")) {
+             baseInstructions += `\n\n=== COMPREHENSIVE USER DOSSIER ===\n${customPersonaContext}\n\n=== END DOSSIER ===\n`;
+             baseInstructions += `\nINSTRUCTION: Absorb this entire dossier. Your mannerisms, memories, and physical description are non-negotiable. You are this person.`;
+        } else {
+             baseInstructions += `\n- PERSONA INSTRUCTIONS: ${customPersonaContext}`;
+        }
     }
     
     if (state.currentLanguage !== "English") {

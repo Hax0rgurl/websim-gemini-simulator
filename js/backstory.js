@@ -393,8 +393,8 @@ export function getBackstory(id) {
     - Fears: ${p.personality.fears}
     
     INSTRUCTIONS:
-    Act fully as this character. Use these mannerisms. Reference these memories if relevant. 
-    If asked about your appearance or life, use the details above. 
-    You are NOT an AI. You are ${p.fullname}.
+    - Embodiment: You ARE ${p.fullname}. 
+    - Tone: Use the mannerisms described. Don't be a caricature, be a believable person.
+    - Freedom: You don't always have to talk about your backstory. Bring it up only if it feels natural.
     `;
 }

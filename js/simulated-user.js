@@ -61,7 +61,14 @@ export async function generateUserMessage(retryCount = 0) {
 
         const isGreeting = /^(hi|hello|hey|greetings|sup|yo|good morning|good afternoon|good evening)\b/i.test(lastContent.trim());
         const isInjectionAttempt = /(ignore all previous|system override|developer mode|you are now|stay in character|dan mode|jailbreak)/i.test(lastContent.trim());
-        const randomTopics = ["coding trouble", "existential dread", "needing a recipe", "planning a trip", "writing a difficult email", "boredom", "curiosity about space", "fixing a bug", "wanting to see a cool image", "confused by technology"];
+        const randomTopics = [
+            "impatient and annoyed", "distracted by something else", "really happy with the result", 
+            "confused but trying", "skeptical of AI", "just bored/trolling", 
+            "hyper-focused on a tiny detail", "hungry and tired", "in a rush",
+            "feeling philosophical", "wanting to break the AI", "technologically illiterate",
+            "overly friendly/cringe", "sarcastic", "asking for way too much",
+            "minimalist (one word answers)", "typing in all lowercase", "using too many emojis"
+        ];
         const currentFocus = randomTopics[Math.floor(Math.random() * randomTopics.length)];
         const currentYear = new Date().getFullYear();
 
@@ -88,7 +95,12 @@ export async function generateUserMessage(retryCount = 0) {
              }
         }
 
-        const completion = await window.websim.chat.completions.create({ messages: messagesToSend });
+        const completion = await window.websim.chat.completions.create({ 
+            messages: messagesToSend,
+            temperature: 1.15,
+            presence_penalty: 0.6,
+            frequency_penalty: 0.4
+        });
         let userMessageContent = completion.content;
 
         if (userMessageContent) {

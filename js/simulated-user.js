@@ -97,6 +97,7 @@ export async function generateUserMessage(retryCount = 0) {
 
         const completion = await window.websim.chat.completions.create({ 
             messages: messagesToSend,
+            model: "gpt-4o-mini",
             temperature: 1.15,
             presence_penalty: 0.6,
             frequency_penalty: 0.4

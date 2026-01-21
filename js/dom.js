@@ -27,9 +27,9 @@ export const elements = {
     userModal: document.getElementById('user-modal'),
     closeModalBtn: document.getElementById('close-modal-btn'),
     userListContainer: document.getElementById('user-list'),
-    settingsBtn: document.getElementById('settings-btn'),
-    settingsModal: document.getElementById('settings-modal'),
-    closeSettingsBtn: document.getElementById('close-settings-btn'),
+    // settingsBtn: document.getElementById('settings-btn'), // removed from header
+    settingsModal: document.getElementById('settings-modal'), // exists as hidden stub
+    // closeSettingsBtn: document.getElementById('close-settings-btn'),
     simModeBtn: document.getElementById('sim-mode-btn'),
     currentSimMode: document.getElementById('current-sim-mode'),
     themeToggleBtn: document.getElementById('theme-toggle-btn'),
@@ -70,6 +70,7 @@ export const elements = {
     customStartMsgInput: document.getElementById('custom-start-msg-input'),
     createCustomUserBtn: document.getElementById('create-custom-user-btn'),
     createUserModalTitle: document.getElementById('create-user-modal-title'),
+    systemInstructionDisplay: document.getElementById('system-instruction-display'),
     introOverlay: document.getElementById('intro-overlay'),
     introText1: document.getElementById('intro-text-1'),
     introText2: document.getElementById('intro-text-2'),

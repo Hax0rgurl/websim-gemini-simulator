@@ -8,64 +8,74 @@ let editingUserId = null;
 let tempCustomAvatar = null;
 
 export function initUserMenu() {
-    // Ensure header button works reliably
-    if (elements.menuBtn) {
-        elements.menuBtn.onclick = () => elements.userModal.classList.remove('hidden');
+    // Clear List
+    elements.userListContainer.innerHTML = '';
+
+    // Render Custom Users First
+    if (state.customUsers.length > 0) {
+        const customHeader = document.createElement('div');
+        customHeader.style.padding = '8px 12px';
+        customHeader.style.fontSize = '11px';
+        customHeader.style.fontWeight = '500';
+        customHeader.style.color = 'var(--text-secondary)';
+        customHeader.innerText = "CUSTOM SIMULATIONS";
+        elements.userListContainer.appendChild(customHeader);
+
+        state.customUsers.forEach(user => {
+            const item = document.createElement('div');
+            item.className = 'sidebar-item'; // Use sidebar-item style
+            const emoji = user.emoji || '👤';
+            item.innerHTML = `<span style="font-size:16px;">${emoji}</span> <span style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${user.name}</span>`;
+            
+            item.onclick = () => {
+                if (elements.systemInstructionDisplay) {
+                    elements.systemInstructionDisplay.innerText = user.personaContext || "No custom instructions.";
+                }
+                const context = user.personaContext || `You are ${user.name}. ${user.description || ''}`;
+                startGame(user.startMessage, user.avatarUrl ? `<img src="${user.avatarUrl}" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">` : user.emoji, context);
+                // Highlight active
+                document.querySelectorAll('.sidebar-item').forEach(el => el.classList.remove('active'));
+                item.classList.add('active');
+            };
+            
+            // Add right click context menu to edit/delete later if needed, simple for now
+            elements.userListContainer.appendChild(item);
+        });
     }
 
-    elements.userListContainer.innerHTML = '';
+    // Render Standard Users
     const standardHeader = document.createElement('div');
-    standardHeader.className = 'section-header';
-    standardHeader.innerText = "Standard Users";
+    standardHeader.style.padding = '8px 12px';
+    standardHeader.style.marginTop = '12px';
+    standardHeader.style.fontSize = '11px';
+    standardHeader.style.fontWeight = '500';
+    standardHeader.style.color = 'var(--text-secondary)';
+    standardHeader.innerText = "PRESET SIMULATIONS";
     elements.userListContainer.appendChild(standardHeader);
 
     PREDEFINED_USERS.forEach(user => {
         const item = document.createElement('div');
-        item.className = 'user-item';
-        item.innerHTML = `<div class="user-emoji">${user.emoji}</div><div class="user-details"><span class="user-name">${user.name}</span><span class="user-desc">${user.description}</span></div>`;
+        item.className = 'sidebar-item';
+        item.innerHTML = `<span style="font-size:16px;">${user.emoji}</span> <span>${user.name}</span>`;
+        
         item.onclick = () => {
-            elements.userModal.classList.add('hidden');
+            // Update System Instructions Panel
+            if (elements.systemInstructionDisplay) {
+                elements.systemInstructionDisplay.innerText = user.personaContext || user.description || "Default AI instructions.";
+            }
+
             if (user.id === 'random') {
                 const randomPrompt = USER_PROMPTS[Math.floor(Math.random() * USER_PROMPTS.length)];
                 startGame(randomPrompt);
             } else {
                 startGame(user.startMessage, user.emoji, user.personaContext);
             }
+             // Highlight active
+            document.querySelectorAll('.sidebar-item').forEach(el => el.classList.remove('active'));
+            item.classList.add('active');
         };
         elements.userListContainer.appendChild(item);
     });
-
-    if (state.customUsers.length > 0) {
-        const customHeader = document.createElement('div');
-        customHeader.className = 'section-header';
-        customHeader.innerText = "Custom Users";
-        elements.userListContainer.appendChild(customHeader);
-
-        state.customUsers.forEach(user => {
-            const item = document.createElement('div');
-            item.className = 'user-item';
-            let avatarHtml = user.avatarUrl ? `<img src="${user.avatarUrl}" style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover;">` : `<div class="user-emoji">${user.emoji || '👤'}</div>`;
-            item.innerHTML = `${avatarHtml}<div class="user-details"><span class="user-name">${user.name}</span><span class="user-desc">${user.description || ''}</span></div><div class="custom-user-actions"><button class="user-action-btn share-user-btn">Share</button><button class="user-action-btn edit-user-btn">Edit</button><button class="user-action-btn delete-user-btn">Delete</button></div>`;
-            
-            item.onclick = (e) => {
-                if (e.target.closest('.user-action-btn')) return;
-                elements.userModal.classList.add('hidden');
-                const context = user.personaContext || `You are ${user.name}. ${user.description || ''}`;
-                startGame(user.startMessage, user.avatarUrl ? `<img src="${user.avatarUrl}" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">` : user.emoji, context);
-            };
-            
-            item.querySelector('.delete-user-btn').onclick = (e) => {
-                e.stopPropagation();
-                if(confirm('Delete?')) {
-                    state.customUsers = state.customUsers.filter(u => u.id !== user.id);
-                    localStorage.setItem('customUsers', JSON.stringify(state.customUsers));
-                    initUserMenu();
-                }
-            };
-            item.querySelector('.edit-user-btn').onclick = (e) => { e.stopPropagation(); openEditUserModal(user); };
-            elements.userListContainer.appendChild(item);
-        });
-    }
 
     if (state.currentLanguage !== "English") setTimeout(() => translateUI(state.currentLanguage, elements.userListContainer), 100);
 }

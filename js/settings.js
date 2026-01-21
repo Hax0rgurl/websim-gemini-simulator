@@ -33,8 +33,8 @@ elements.themeToggleBtn.addEventListener('click', () => {
     updateThemeIcon();
 });
 
-elements.settingsBtn.addEventListener('click', () => elements.settingsModal.classList.remove('hidden'));
-elements.closeSettingsBtn.addEventListener('click', () => elements.settingsModal.classList.add('hidden'));
+// elements.settingsBtn.addEventListener('click', () => elements.settingsModal.classList.remove('hidden'));
+// elements.closeSettingsBtn.addEventListener('click', () => elements.settingsModal.classList.add('hidden'));
 
 // Language
 export function initLanguageMenu() {

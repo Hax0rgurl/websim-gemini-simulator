@@ -1,13 +1,22 @@
-/* Reset & Base */
+:root {
+    --studio-bg: #1e1f20;
+    --studio-sidebar: #0e0e0f; /* Darker sidebar */
+    --studio-header: #131314;
+    --studio-border: #444746;
+    --accent-color: #a8c7fa;
+    --text-primary: #e3e3e3;
+    --text-secondary: #c4c7c5;
+}
+
 * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
-    font-family: 'Google Sans', 'Roboto', sans-serif;
+    font-family: 'Roboto', 'Google Sans', sans-serif;
 }
 
 body {
-    background-color: var(--bg-color);
+    background-color: var(--studio-bg);
     color: var(--text-primary);
     height: 100vh;
     overflow: hidden;
@@ -15,30 +24,67 @@ body {
     flex-direction: column;
 }
 
-svg {
-    fill: var(--text-primary);
+/* Studio Grid Layout */
+.studio-layout {
+    display: grid;
+    grid-template-rows: 48px 1fr;
+    grid-template-columns: 260px 1fr 300px;
+    height: 100vh;
+    width: 100vw;
 }
 
-.hidden {
-    display: none !important;
+.studio-header {
+    grid-column: 1 / -1;
+    background-color: var(--studio-header);
+    border-bottom: 1px solid var(--studio-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+    z-index: 50;
 }
 
-.app-container {
+.studio-body {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    display: flex; /* Fallback */
+    display: grid;
+    grid-template-columns: 260px 1fr 300px;
+    height: 100%;
+    overflow: hidden;
+}
+
+.sidebar-left {
+    background-color: var(--studio-sidebar);
+    border-right: 1px solid var(--studio-border);
     display: flex;
     flex-direction: column;
-    height: 100%;
-    width: 100%;
-    max-width: 600px;
-    margin: 0 auto;
+    overflow-y: auto;
+}
+
+.studio-main {
+    background-color: var(--studio-bg);
+    display: flex;
+    flex-direction: column;
     position: relative;
+    overflow: hidden;
 }
 
-.divider {
-    height: 1px;
-    background-color: rgba(255,255,255,0.1);
-    width: 100%;
+.sidebar-right {
+    background-color: var(--studio-bg);
+    border-left: 1px solid var(--studio-border);
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
 }
 
-.light-mode .divider {
-    background-color: rgba(0,0,0,0.1);
+/* Responsive */
+@media (max-width: 900px) {
+    .studio-layout { grid-template-columns: 0 1fr 0; }
+    .studio-body { grid-template-columns: 0 1fr 0; }
+    .sidebar-left, .sidebar-right { display: none; }
+    /* We would need a hamburger menu implementation for mobile, but prompt priority is desktop look */
 }
+
+.hidden { display: none !important; }
+svg { fill: currentColor; }

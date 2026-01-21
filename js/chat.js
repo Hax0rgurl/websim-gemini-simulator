@@ -8,7 +8,7 @@ import { generateUserMessage } from './simulated-user.js';
 export function initChips() {
     elements.startChipsContainer.innerHTML = '';
     const shuffled = [...USER_PROMPTS].sort(() => 0.5 - Math.random());
-    const selected = shuffled.slice(0, 3);
+    const selected = shuffled.slice(0, 6);
     
     selected.forEach(promptText => {
         const btn = document.createElement('button');

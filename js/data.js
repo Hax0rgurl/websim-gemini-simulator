@@ -27,7 +27,21 @@ export const USER_PROMPTS = [
     "Explain how cars work",
     "Design a new flag for Earth",
     "Roast my setup",
-    "Explain Bitcoin to a 5 year old user"
+    "Explain Bitcoin to a 5 year old user",
+    "Design a colony on Europa",
+    "Write a script for a time travel movie",
+    "Create a diet plan for a dragon",
+    "Explain the internet to a medieval peasant",
+    "Write a eulogy for a toaster",
+    "Roleplay as a detective in 1920s NYC",
+    "Invent a new sport played in zero gravity",
+    "Plan a heist to steal the moon",
+    "Write a recipe for a potion of invisibility",
+    "Debate me: Are hotdogs sandwiches?",
+    "Simulate a conversation between two AIs",
+    "Write a haiku about a blue screen of death",
+    "Create a syllabus for 'Meme History 101'",
+    "Explain color to someone who can't see"
 ];
 
 export const USER_EMOJIS = ["👤", "👨‍💻", "👩‍🎓", "🧙‍♂️", "👽", "🤠", "🤖", "👻", "🐱", "🐶", "🐼", "🦊", "🧐", "👨‍🍳", "🎸", "✈️"];

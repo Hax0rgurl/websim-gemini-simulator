@@ -42,6 +42,17 @@
 .community-btn { background: linear-gradient(135deg, #a4f6a5 0%, #4caf50 100%); }
 .community-btn:hover { transform: scale(1.05); box-shadow: 0 0 10px rgba(76, 175, 80, 0.3); }
 
+#open-sim-btn {
+    animation: pulse-subtle 3s infinite;
+    font-weight: 700;
+}
+
+@keyframes pulse-subtle {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.02); box-shadow: 0 0 15px rgba(255, 154, 158, 0.4); }
+    100% { transform: scale(1); }
+}
+
 .action-btn-primary {
     background-color: var(--accent-blue);
     color: #fff;

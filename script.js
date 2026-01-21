@@ -26,6 +26,12 @@ initTheme();
 toggleSendButton();
 initChips();
 initUserMenu(); 
+
+if (elements.openSimBtn) {
+    elements.openSimBtn.addEventListener('click', () => {
+        elements.userModal.classList.remove('hidden');
+    });
+}
 initLanguageMenu();
 initSavedChats();
 setupCommunity();

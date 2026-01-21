@@ -8,6 +8,11 @@ let editingUserId = null;
 let tempCustomAvatar = null;
 
 export function initUserMenu() {
+    // Ensure header button works reliably
+    if (elements.menuBtn) {
+        elements.menuBtn.onclick = () => elements.userModal.classList.remove('hidden');
+    }
+
     elements.userListContainer.innerHTML = '';
     const standardHeader = document.createElement('div');
     standardHeader.className = 'section-header';
@@ -88,12 +93,7 @@ export function openEditUserModal(user) {
     elements.createUserModal.classList.remove('hidden');
 }
 
-// Setup Event Listeners
-if (elements.menuBtn) {
-    elements.menuBtn.addEventListener('click', () => {
-        elements.userModal.classList.remove('hidden');
-    });
-}
+// Setup Event Listeners logic moved to initUserMenu for reliability
 
 // Setup Event Listeners for Custom Users form
 elements.openCreateUserBtn.addEventListener('click', () => {

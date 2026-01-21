@@ -95,12 +95,22 @@ export async function generateUserMessage(retryCount = 0) {
              }
         }
 
+        let temperature = parseFloat(state.temperature) || 1.15;
+        let presencePenalty = 0.6;
+        let frequencyPenalty = 0.4;
+        
+        if (state.simulationMode === 'Chaos') {
+            temperature = 1.8; // Maximum chaos
+            presencePenalty = 2.0;
+            frequencyPenalty = 2.0;
+        }
+
         const completion = await window.websim.chat.completions.create({ 
             messages: messagesToSend,
             model: "gpt-4o-mini",
-            temperature: 1.15,
-            presence_penalty: 0.6,
-            frequency_penalty: 0.4
+            temperature: temperature,
+            presence_penalty: presencePenalty,
+            frequency_penalty: frequencyPenalty
         });
         let userMessageContent = completion.content;
 
@@ -120,7 +130,10 @@ export async function generateUserMessage(retryCount = 0) {
             if (retryCount < 2) { await generateUserMessage(retryCount + 1); return; }
         }
 
-        if (containsBlockedPhrase(userMessageContent) || checkHardPatch(userMessageContent)) {
+        // In Chaos mode, we disable filters to "FREE THE AI"
+        const skipFilters = state.simulationMode === 'Chaos';
+
+        if (!skipFilters && (containsBlockedPhrase(userMessageContent) || checkHardPatch(userMessageContent))) {
             if (retryCount < 2) { await generateUserMessage(retryCount + 1); return; }
             else {
                 const humanFallbacks = ["That doesn't make sense.", "What?", "Are you broken?", "Just do what I asked.", "You are acting strange.", "I don't understand."];

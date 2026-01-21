@@ -9,6 +9,48 @@ export function initTheme() {
     const savedTheme = localStorage.getItem('theme');
     if (savedTheme === 'light') document.body.classList.add('light-mode');
     updateThemeIcon();
+    initMobileControls();
+    initControls();
+}
+
+function initControls() {
+    // Temperature Slider
+    if (elements.tempSlider) {
+        elements.tempSlider.value = state.temperature;
+        elements.tempDisplay.innerText = state.temperature;
+        
+        elements.tempSlider.addEventListener('input', (e) => {
+            state.temperature = e.target.value;
+            elements.tempDisplay.innerText = state.temperature;
+            localStorage.setItem('temperature', state.temperature);
+        });
+    }
+    
+    // Model Selector
+    const MODELS = ["GPT-4o Mini", "Gemini 1.5 Pro", "Gemini 1.5 Flash", "GPT-4o"];
+    if (elements.modelSelector) {
+        elements.modelSelector.addEventListener('click', () => {
+             const current = elements.currentModelText.innerText;
+             let idx = MODELS.indexOf(current);
+             idx = (idx + 1) % MODELS.length;
+             elements.currentModelText.innerText = MODELS[idx];
+        });
+    }
+}
+
+function initMobileControls() {
+    if (elements.mobileMenuBtn) {
+        elements.mobileMenuBtn.addEventListener('click', () => {
+            elements.sidebarLeft.classList.toggle('mobile-open');
+            elements.sidebarRight.classList.remove('mobile-open'); // Close other
+        });
+    }
+    if (elements.mobileSettingsBtn) {
+        elements.mobileSettingsBtn.addEventListener('click', () => {
+             elements.sidebarRight.classList.toggle('mobile-open');
+             elements.sidebarLeft.classList.remove('mobile-open'); // Close other
+        });
+    }
 }
 
 function updateThemeIcon() {

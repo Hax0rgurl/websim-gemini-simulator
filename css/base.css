@@ -80,10 +80,73 @@ body {
 
 /* Responsive */
 @media (max-width: 900px) {
-    .studio-layout { grid-template-columns: 0 1fr 0; }
-    .studio-body { grid-template-columns: 0 1fr 0; }
-    .sidebar-left, .sidebar-right { display: none; }
-    /* We would need a hamburger menu implementation for mobile, but prompt priority is desktop look */
+    .studio-layout { 
+        grid-template-columns: 1fr;
+        grid-template-rows: 64px 1fr;
+    }
+    .studio-body { 
+        grid-template-columns: 1fr; 
+    }
+    
+    #mobile-menu-btn { display: flex !important; }
+    #mobile-settings-btn { display: flex !important; }
+    .btn-api-key { display: none !important; }
+    
+    .sidebar-left, .sidebar-right { 
+        position: fixed;
+        top: 64px;
+        bottom: 0;
+        width: 280px;
+        z-index: 100;
+        background-color: var(--studio-sidebar);
+        transform: translateX(-100%);
+        transition: transform 0.3s ease;
+        border-right: 1px solid var(--studio-border);
+        display: flex !important;
+    }
+    
+    .sidebar-right {
+        right: 0;
+        left: auto;
+        transform: translateX(100%);
+        border-left: 1px solid var(--studio-border);
+        border-right: none;
+        background-color: var(--studio-bg);
+    }
+    
+    .sidebar-left.mobile-open { transform: translateX(0); }
+    .sidebar-right.mobile-open { transform: translateX(0); }
+}
+
+/* Styled Slider */
+.styled-slider {
+    -webkit-appearance: none;
+    width: 100%;
+    height: 4px;
+    background: var(--studio-border);
+    border-radius: 2px;
+    outline: none;
+    margin-top: 8px;
+}
+
+.styled-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    background: var(--accent-blue);
+    border-radius: 50%;
+    cursor: pointer;
+    border: 2px solid var(--studio-bg);
+}
+
+.styled-slider::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    background: var(--accent-blue);
+    border-radius: 50%;
+    cursor: pointer;
+    border: 2px solid var(--studio-bg);
 }
 
 .hidden { display: none !important; }

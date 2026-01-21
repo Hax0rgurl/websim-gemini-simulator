@@ -15,6 +15,9 @@
         <!-- Header -->
         <header class="studio-header">
             <div class="header-left">
+                <button class="icon-btn" id="mobile-menu-btn" title="Menu" style="display:none; margin-right: 8px;">
+                    <span data-icon="menu"></span>
+                </button>
                 <div class="logo-area">
                     <img src="google-gemini-icon.png" alt="Logo" class="studio-logo">
                     <span class="studio-title">AI Studio</span>
@@ -25,6 +28,9 @@
                 </div>
             </div>
             <div class="header-right">
+                <button class="icon-btn" id="mobile-settings-btn" title="Settings" style="display:none;">
+                    <span data-icon="settings"></span>
+                </button>
                 <button class="icon-btn" id="community-btn" title="Community">
                     <span data-icon="upload_up"></span>
                 </button>
@@ -112,8 +118,8 @@
                 <div class="sidebar-content">
                     <div class="setting-group">
                         <label>Model</label>
-                        <div class="select-fake">
-                            <span>GPT-4o Mini</span>
+                        <div class="select-fake" id="model-selector">
+                            <span id="current-model-text">GPT-4o Mini</span>
                             <svg viewBox="0 0 24 24" width="16" height="16"><path d="M7 10l5 5 5-5z"/></svg>
                         </div>
                     </div>
@@ -136,9 +142,9 @@
                     <div class="setting-group">
                         <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
                             <label>Temperature</label>
-                            <span style="font-size:12px; color:var(--text-secondary);">1.15</span>
+                            <span style="font-size:12px; color:var(--text-secondary);" id="temp-display">1.15</span>
                         </div>
-                        <div class="slider-track"><div class="slider-thumb"></div></div>
+                        <input type="range" id="temp-slider" min="0" max="2" step="0.05" value="1.15" class="styled-slider">
                     </div>
 
                     <div class="setting-group">

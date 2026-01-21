@@ -8,6 +8,7 @@ export const state = {
     currentLanguage: "English",
     currentUser: null,
     simulationMode: localStorage.getItem('simulationMode') || 'Standard',
+    temperature: localStorage.getItem('temperature') || 1.15,
     room: new WebsimSocket(),
     customUsers: JSON.parse(localStorage.getItem('customUsers') || '[]'),
     translationCache: JSON.parse(localStorage.getItem('translation_cache') || '{}'),

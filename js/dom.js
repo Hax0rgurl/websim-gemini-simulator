@@ -77,6 +77,7 @@ export const elements = {
     customDescInput: document.getElementById('custom-desc-input'),
     customPersonaInput: document.getElementById('custom-persona-input'),
     customStartMsgInput: document.getElementById('custom-start-msg-input'),
+    autoGenerateUserBtn: document.getElementById('auto-generate-user-btn'),
     createCustomUserBtn: document.getElementById('create-custom-user-btn'),
     createUserModalTitle: document.getElementById('create-user-modal-title'),
     systemInstructionDisplay: document.getElementById('system-instruction-display'),

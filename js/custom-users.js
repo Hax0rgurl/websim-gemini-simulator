@@ -141,6 +141,79 @@ function resetCreateUserForm() {
     elements.customAvatarPreview.classList.add('hidden');
 }
 
+// Auto Generate Persona Logic
+if (elements.autoGenerateUserBtn) {
+    elements.autoGenerateUserBtn.addEventListener('click', async () => {
+        const btn = elements.autoGenerateUserBtn;
+        const originalContent = btn.innerHTML;
+        btn.innerHTML = `<span>⏳</span> Generating Persona...`;
+        btn.disabled = true;
+
+        try {
+            const completion = await window.websim.chat.completions.create({
+                messages: [
+                    { role: "system", content: "You are a creative writer. Generate a unique, interesting, and realistic user persona for an AI simulation. Include a personality quirks, specific backstory, and a visual description. Return valid JSON only." },
+                    { role: "user", content: "Generate a JSON object with these fields: name (string), description (short string), personaContext (long string, detailed system instructions for the persona, include 'You are...' and specific mannerisms), startMessage (string, an engaging first message to the AI), emoji (string, single char), avatarPrompt (string, detailed visual description of the person for a photorealistic portrait)." }
+                ],
+                json: true
+            });
+            
+            const data = JSON.parse(completion.content);
+            
+            elements.customNameInput.value = data.name || "";
+            elements.customDescInput.value = data.description || "";
+            elements.customPersonaInput.value = data.personaContext || "";
+            elements.customStartMsgInput.value = data.startMessage || "";
+            elements.customEmojiInput.value = data.emoji || "👤";
+            
+            // Trigger Avatar Generation
+            if (data.avatarPrompt) {
+                await generateAvatar(data.avatarPrompt);
+            }
+
+        } catch (e) {
+            console.error("Persona Gen Error:", e);
+            alert("Failed to generate persona. Please try again.");
+        } finally {
+            btn.innerHTML = originalContent;
+            btn.disabled = false;
+        }
+    });
+}
+
+// AI Avatar Generation Logic
+async function generateAvatar(promptOverride = null) {
+    const context = elements.customDescInput.value || elements.customNameInput.value || "A person";
+    const prompt = promptOverride || `Photorealistic portrait of ${context}, highly detailed, 8k, professional photography, studio lighting, looking at camera`;
+    
+    const btn = elements.generateAiAvatarBtn;
+    const originalText = btn.innerText;
+    btn.innerText = "Generating...";
+    btn.disabled = true;
+    
+    try {
+        const result = await window.websim.imageGen({
+            prompt: prompt + ", photorealistic, 4k, headshot",
+            aspect_ratio: "1:1"
+        });
+        
+        tempCustomAvatar = result.url;
+        elements.customAvatarImg.src = result.url;
+        elements.customAvatarPreview.classList.remove('hidden');
+        elements.customEmojiInput.value = ""; // Clear emoji preference
+    } catch (e) {
+        console.error("Image Gen Error:", e);
+        // Silent fail or alert?
+    } finally {
+        btn.innerText = originalText;
+        btn.disabled = false;
+    }
+}
+
+if (elements.generateAiAvatarBtn) {
+    elements.generateAiAvatarBtn.addEventListener('click', () => generateAvatar());
+}
+
 elements.customAvatarUploadBtn.addEventListener('click', () => elements.customAvatarFile.click());
 elements.customAvatarFile.addEventListener('change', async (e) => {
     const file = e.target.files[0];

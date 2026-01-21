@@ -23,21 +23,21 @@
     align-items: center;
     gap: 8px;
     font-size: 14px;
-    color: var(--text-primary);
+    color: #fff;
     cursor: pointer;
-    background: var(--surface-color);
-    border: 1px solid var(--studio-border);
-    padding: 8px 16px;
-    border-radius: 8px;
+    background: linear-gradient(90deg, #4285f4, #1967d2);
+    border: none;
+    padding: 0 20px;
+    border-radius: 24px;
     transition: all 0.2s;
     height: 40px;
-    margin-left: 12px;
+    margin-left: 24px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
 }
 .project-selector:hover {
-    background: rgba(255, 255, 255, 0.1);
-    border-color: var(--text-secondary);
+    box-shadow: 0 4px 12px rgba(66, 133, 244, 0.3);
     transform: translateY(-1px);
-    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    background: linear-gradient(90deg, #5294ff, #2a75e6);
 }
 
 .btn-api-key {

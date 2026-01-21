@@ -41,14 +41,14 @@ function initControls() {
 function initMobileControls() {
     if (elements.mobileMenuBtn) {
         elements.mobileMenuBtn.addEventListener('click', () => {
-            elements.sidebarLeft.classList.toggle('mobile-open');
-            elements.sidebarRight.classList.remove('mobile-open'); // Close other
+            if (elements.sidebarLeft) elements.sidebarLeft.classList.toggle('mobile-open');
+            if (elements.sidebarRight) elements.sidebarRight.classList.remove('mobile-open');
         });
     }
     if (elements.mobileSettingsBtn) {
         elements.mobileSettingsBtn.addEventListener('click', () => {
-             elements.sidebarRight.classList.toggle('mobile-open');
-             elements.sidebarLeft.classList.remove('mobile-open'); // Close other
+             if (elements.sidebarRight) elements.sidebarRight.classList.toggle('mobile-open');
+             if (elements.sidebarLeft) elements.sidebarLeft.classList.remove('mobile-open');
         });
     }
 }

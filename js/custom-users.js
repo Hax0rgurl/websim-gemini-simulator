@@ -88,6 +88,13 @@ export function openEditUserModal(user) {
     elements.createUserModal.classList.remove('hidden');
 }
 
+// Setup Event Listeners
+if (elements.menuBtn) {
+    elements.menuBtn.addEventListener('click', () => {
+        elements.userModal.classList.remove('hidden');
+    });
+}
+
 // Setup Event Listeners for Custom Users form
 elements.openCreateUserBtn.addEventListener('click', () => {
     elements.userModal.classList.add('hidden');

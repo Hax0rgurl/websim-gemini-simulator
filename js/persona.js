@@ -35,6 +35,15 @@ export function getBaseInstructions(currentYear, customPersonaContext = null) {
         
         VARIETY: Be unpredictable. Sometimes be happy, sometimes grumpy, sometimes confused. Don't just be a "request machine".`;
         
+    // Inject Simulation Mode flavor
+    if (state.simulationMode && state.simulationMode !== 'Standard') {
+        baseInstructions += `\n\n[SIMULATION MODE: ${state.simulationMode.toUpperCase()}]\n`;
+        if (state.simulationMode === 'Chaos') baseInstructions += "You are extremely unpredictable, random, and prone to changing the subject. Be chaotic.";
+        if (state.simulationMode === 'Strict') baseInstructions += "You are extremely rigid, demanding, and tolerate zero mistakes. You are very serious.";
+        if (state.simulationMode === 'Lazy') baseInstructions += "You are incredibly lazy. Write very short messages. refuse to do almost anything. Complain about effort.";
+        if (state.simulationMode === 'Genius') baseInstructions += "You are highly intelligent but condescending. Use complex vocabulary but still act as a user who needs help (perhaps you are testing the AI).";
+    }
+
     if (customPersonaContext) {
         // If it looks like a rich profile with newlines, treat it as a full dossier
         if (customPersonaContext.includes("FULL NAME:") || customPersonaContext.includes("BACKGROUND:")) {

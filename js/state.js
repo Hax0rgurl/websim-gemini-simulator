@@ -7,6 +7,7 @@ export const state = {
     simulatedUserEmoji: "👤",
     currentLanguage: "English",
     currentUser: null,
+    simulationMode: localStorage.getItem('simulationMode') || 'Standard',
     room: new WebsimSocket(),
     customUsers: JSON.parse(localStorage.getItem('customUsers') || '[]'),
     translationCache: JSON.parse(localStorage.getItem('translation_cache') || '{}'),

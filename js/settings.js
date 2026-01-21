@@ -58,3 +58,16 @@ function renderLanguageList(list) {
 
 elements.openLanguageBtn.addEventListener('click', () => elements.languageModal.classList.remove('hidden'));
 elements.closeLanguageBtn.addEventListener('click', () => elements.languageModal.classList.add('hidden'));
+
+// Simulation Mode
+const MODES = ["Standard", "Chaos", "Strict", "Lazy", "Genius"];
+if (elements.simModeBtn) {
+    elements.currentSimMode.innerText = state.simulationMode;
+    elements.simModeBtn.addEventListener('click', () => {
+        let idx = MODES.indexOf(state.simulationMode);
+        idx = (idx + 1) % MODES.length;
+        state.simulationMode = MODES[idx];
+        localStorage.setItem('simulationMode', state.simulationMode);
+        elements.currentSimMode.innerText = state.simulationMode;
+    });
+}

@@ -17,6 +17,11 @@ try {
 
 // Initialize UI
 injectIcons(); // Inject SVGs
+const statusBtn = document.querySelector('.connection-status');
+if (statusBtn) {
+    statusBtn.style.cursor = 'pointer';
+    statusBtn.addEventListener('click', () => elements.settingsModal.classList.remove('hidden'));
+}
 initTheme();
 toggleSendButton();
 initChips();

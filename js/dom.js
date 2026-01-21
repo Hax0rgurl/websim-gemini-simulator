@@ -30,6 +30,8 @@ export const elements = {
     settingsBtn: document.getElementById('settings-btn'),
     settingsModal: document.getElementById('settings-modal'),
     closeSettingsBtn: document.getElementById('close-settings-btn'),
+    simModeBtn: document.getElementById('sim-mode-btn'),
+    currentSimMode: document.getElementById('current-sim-mode'),
     themeToggleBtn: document.getElementById('theme-toggle-btn'),
     communityBtn: document.getElementById('community-btn'),
     communityPage: document.getElementById('community-page'),

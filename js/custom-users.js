@@ -7,12 +7,21 @@ import { translateUI } from './translation.js';
 let editingUserId = null;
 let tempCustomAvatar = null;
 
-export function initUserMenu() {
-    // Clear List
+export async function initUserMenu() {
+    elements.userListContainer.innerHTML = '<div style="padding:12px; font-size:12px; color:var(--text-secondary);">Loading...</div>';
+
+    try {
+        if (state.currentUser) {
+            state.customUsers = await state.room.collection('custom_users')
+                .filter({ author_id: state.currentUser.id })
+                .getList();
+        }
+    } catch (e) { console.error(e); }
+
     elements.userListContainer.innerHTML = '';
 
-    // Render Custom Users First
-    if (state.customUsers.length > 0) {
+    // Render Custom Users
+    if (state.customUsers && state.customUsers.length > 0) {
         const customHeader = document.createElement('div');
         customHeader.style.padding = '8px 12px';
         customHeader.style.fontSize = '11px';
@@ -23,22 +32,39 @@ export function initUserMenu() {
 
         state.customUsers.forEach(user => {
             const item = document.createElement('div');
-            item.className = 'sidebar-item'; // Use sidebar-item style
-            const emoji = user.emoji || '👤';
-            item.innerHTML = `<span style="font-size:16px;">${emoji}</span> <span style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${user.name}</span>`;
+            item.className = 'sidebar-item';
             
-            item.onclick = () => {
-                if (elements.systemInstructionDisplay) {
-                    elements.systemInstructionDisplay.innerText = user.personaContext || "No custom instructions.";
-                }
-                const context = user.personaContext || `You are ${user.name}. ${user.description || ''}`;
-                startGame(user.startMessage, user.avatarUrl ? `<img src="${user.avatarUrl}" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">` : user.emoji, context);
-                // Highlight active
+            const emoji = user.emoji || '👤';
+            const avatarHtml = user.avatar_url ? `<img src="${user.avatar_url}" style="width:20px;height:20px;border-radius:50%;object-fit:cover;">` : `<span style="font-size:16px;">${emoji}</span>`;
+            
+            const contentDiv = document.createElement('div');
+            contentDiv.style.display = 'flex';
+            contentDiv.style.alignItems = 'center';
+            contentDiv.style.gap = '12px';
+            contentDiv.style.flexGrow = '1';
+            contentDiv.style.overflow = 'hidden';
+            contentDiv.innerHTML = `${avatarHtml} <span style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${user.name}</span>`;
+            
+            const editBtn = document.createElement('button');
+            editBtn.innerHTML = '⚙️';
+            editBtn.className = 'icon-btn';
+            editBtn.style.fontSize = '12px';
+            editBtn.style.opacity = '0.5';
+            editBtn.style.marginLeft = 'auto';
+            editBtn.onclick = (e) => { e.stopPropagation(); openEditUserModal(user); };
+
+            item.appendChild(contentDiv);
+            item.appendChild(editBtn);
+            
+            item.onclick = (e) => {
+                if(e.target === editBtn) return;
+                if (elements.systemInstructionDisplay) elements.systemInstructionDisplay.innerText = user.persona_context || "No custom instructions.";
+                const context = user.persona_context || `You are ${user.name}. ${user.description || ''}`;
+                const avatar = user.avatar_url ? `<img src="${user.avatar_url}" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">` : user.emoji;
+                startGame(user.start_message || "", avatar, context);
                 document.querySelectorAll('.sidebar-item').forEach(el => el.classList.remove('active'));
                 item.classList.add('active');
             };
-            
-            // Add right click context menu to edit/delete later if needed, simple for now
             elements.userListContainer.appendChild(item);
         });
     }
@@ -57,20 +83,10 @@ export function initUserMenu() {
         const item = document.createElement('div');
         item.className = 'sidebar-item';
         item.innerHTML = `<span style="font-size:16px;">${user.emoji}</span> <span>${user.name}</span>`;
-        
         item.onclick = () => {
-            // Update System Instructions Panel
-            if (elements.systemInstructionDisplay) {
-                elements.systemInstructionDisplay.innerText = user.personaContext || user.description || "Default AI instructions.";
-            }
-
-            if (user.id === 'random') {
-                const randomPrompt = USER_PROMPTS[Math.floor(Math.random() * USER_PROMPTS.length)];
-                startGame(randomPrompt);
-            } else {
-                startGame(user.startMessage, user.emoji, user.personaContext);
-            }
-             // Highlight active
+            if (elements.systemInstructionDisplay) elements.systemInstructionDisplay.innerText = user.personaContext || user.description || "Default AI instructions.";
+            if (user.id === 'random') startGame(USER_PROMPTS[Math.floor(Math.random() * USER_PROMPTS.length)]);
+            else startGame(user.startMessage, user.emoji, user.personaContext);
             document.querySelectorAll('.sidebar-item').forEach(el => el.classList.remove('active'));
             item.classList.add('active');
         };
@@ -81,18 +97,19 @@ export function initUserMenu() {
 }
 
 export function openEditUserModal(user) {
-    elements.userModal.classList.add('hidden');
+    if (elements.userModal) elements.userModal.classList.add('hidden');
     editingUserId = user.id;
     elements.createUserModalTitle.innerText = "Edit Custom User";
     elements.createCustomUserBtn.innerText = "Update";
+    
     elements.customNameInput.value = user.name || "";
     elements.customDescInput.value = user.description || "";
-    elements.customPersonaInput.value = user.personaContext || "";
-    elements.customStartMsgInput.value = user.startMessage || "";
+    elements.customPersonaInput.value = user.persona_context || "";
+    elements.customStartMsgInput.value = user.start_message || "";
     
-    if (user.avatarUrl) {
-        tempCustomAvatar = user.avatarUrl;
-        elements.customAvatarImg.src = user.avatarUrl;
+    if (user.avatar_url) {
+        tempCustomAvatar = user.avatar_url;
+        elements.customAvatarImg.src = user.avatar_url;
         elements.customAvatarPreview.classList.remove('hidden');
         elements.customEmojiInput.value = "";
     } else {
@@ -100,39 +117,88 @@ export function openEditUserModal(user) {
         elements.customAvatarPreview.classList.add('hidden');
         elements.customEmojiInput.value = user.emoji || "";
     }
+    elements.createCustomUserBtn.classList.remove('hidden');
     elements.createUserModal.classList.remove('hidden');
+    addDeleteButtonToModal();
 }
 
-// Setup Event Listeners logic moved to initUserMenu for reliability
-
 function openCreateModal() {
-    elements.userModal.classList.add('hidden');
+    if (elements.userModal) elements.userModal.classList.add('hidden');
     editingUserId = null;
     elements.createUserModalTitle.innerText = "New Simulation";
     elements.createCustomUserBtn.innerText = "Start Simulation";
     resetCreateUserForm();
+    elements.createCustomUserBtn.classList.remove('hidden');
     elements.createUserModal.classList.remove('hidden');
+    addDeleteButtonToModal();
 }
 
-// Setup Event Listeners for Custom Users form
+function addDeleteButtonToModal() {
+    let delBtn = document.getElementById('delete-custom-user-btn');
+    if (!delBtn) {
+        delBtn = document.createElement('button');
+        delBtn.id = 'delete-custom-user-btn';
+        delBtn.className = 'action-btn-secondary';
+        delBtn.style.marginTop = '8px';
+        delBtn.style.color = '#ff6b6b';
+        delBtn.style.borderColor = '#ff6b6b';
+        delBtn.innerText = 'Delete Simulation';
+        elements.createCustomUserBtn.parentElement.insertBefore(delBtn, elements.createCustomUserBtn);
+        
+        delBtn.addEventListener('click', async () => {
+            if (editingUserId && confirm('Delete this simulation?')) {
+                try {
+                    await state.room.collection('custom_users').delete(editingUserId);
+                    elements.createUserModal.classList.add('hidden');
+                    initUserMenu();
+                } catch(e) { alert('Error deleting: ' + e.message); }
+            }
+        });
+    }
+    if (editingUserId) delBtn.classList.remove('hidden');
+    else delBtn.classList.add('hidden');
+}
+
 if (elements.openCreateUserBtn) elements.openCreateUserBtn.addEventListener('click', openCreateModal);
 if (elements.headerSimBtn) elements.headerSimBtn.addEventListener('click', openCreateModal);
 
 elements.closeCreateUserBtn.addEventListener('click', () => elements.createUserModal.classList.add('hidden'));
 
-elements.createCustomUserBtn.addEventListener('click', () => {
-    if (editingUserId) {
-        const index = state.customUsers.findIndex(u => u.id === editingUserId);
-        if (index !== -1) {
-            state.customUsers[index] = { ...state.customUsers[index], name: elements.customNameInput.value, description: elements.customDescInput.value, personaContext: elements.customPersonaInput.value, startMessage: elements.customStartMsgInput.value, emoji: elements.customEmojiInput.value, avatarUrl: tempCustomAvatar };
-            localStorage.setItem('customUsers', JSON.stringify(state.customUsers));
+elements.createCustomUserBtn.addEventListener('click', async () => {
+    const btn = elements.createCustomUserBtn;
+    const oldText = btn.innerText;
+    btn.innerText = "Saving...";
+    btn.disabled = true;
+
+    try {
+        const userData = {
+            name: elements.customNameInput.value,
+            description: elements.customDescInput.value,
+            persona_context: elements.customPersonaInput.value,
+            start_message: elements.customStartMsgInput.value,
+            emoji: elements.customEmojiInput.value,
+            avatar_url: tempCustomAvatar,
+            author_id: state.currentUser.id
+        };
+
+        if (editingUserId) await state.room.collection('custom_users').update(editingUserId, userData);
+        else await state.room.collection('custom_users').create(userData);
+        
+        await initUserMenu();
+        elements.createUserModal.classList.add('hidden');
+        
+        if (!editingUserId) {
+            const context = userData.persona_context || `You are ${userData.name}.`;
+            const avatar = userData.avatar_url ? `<img src="${userData.avatar_url}" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">` : userData.emoji;
+            startGame(userData.start_message, avatar, context);
         }
-    } else {
-        state.customUsers.push({ id: 'custom_' + Date.now(), name: elements.customNameInput.value, description: elements.customDescInput.value, personaContext: elements.customPersonaInput.value, startMessage: elements.customStartMsgInput.value, emoji: elements.customEmojiInput.value, avatarUrl: tempCustomAvatar });
-        localStorage.setItem('customUsers', JSON.stringify(state.customUsers));
+    } catch (e) {
+        console.error("Error saving user", e);
+        alert("Failed to save simulation.");
+    } finally {
+        btn.innerText = oldText;
+        btn.disabled = false;
     }
-    initUserMenu();
-    elements.createUserModal.classList.add('hidden');
 });
 
 function resetCreateUserForm() {

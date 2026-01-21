@@ -10,7 +10,7 @@ export const state = {
     simulationMode: localStorage.getItem('simulationMode') || 'Standard',
     temperature: localStorage.getItem('temperature') || 1.15,
     room: new WebsimSocket(),
-    customUsers: JSON.parse(localStorage.getItem('customUsers') || '[]'),
+    customUsers: [],
     translationCache: JSON.parse(localStorage.getItem('translation_cache') || '{}'),
     ADMIN_USERNAME: 'mkrilin'
 };

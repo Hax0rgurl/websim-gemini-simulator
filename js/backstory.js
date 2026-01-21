@@ -84,7 +84,7 @@ export const CHARACTER_DB = {
     },
     alien: {
         fullname: "Xylar-7",
-        age: 145 (Earth years),
+        age: "145 (Earth years)",
         appearance: {
             eyes: "Large, solid purple, no pupils.",
             hair: "None. Scaly ridge along the skull.",

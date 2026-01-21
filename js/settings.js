@@ -27,11 +27,13 @@ function updateThemeIcon() {
     }
 }
 
-elements.themeToggleBtn.addEventListener('click', () => {
-    document.body.classList.toggle('light-mode');
-    localStorage.setItem('theme', document.body.classList.contains('light-mode') ? 'light' : 'dark');
-    updateThemeIcon();
-});
+if (elements.themeToggleBtn) {
+    elements.themeToggleBtn.addEventListener('click', () => {
+        document.body.classList.toggle('light-mode');
+        localStorage.setItem('theme', document.body.classList.contains('light-mode') ? 'light' : 'dark');
+        updateThemeIcon();
+    });
+}
 
 // elements.settingsBtn.addEventListener('click', () => elements.settingsModal.classList.remove('hidden'));
 // elements.closeSettingsBtn.addEventListener('click', () => elements.settingsModal.classList.add('hidden'));
@@ -39,10 +41,12 @@ elements.themeToggleBtn.addEventListener('click', () => {
 // Language
 export function initLanguageMenu() {
     renderLanguageList(LANGUAGES);
-    elements.languageSearch.addEventListener('input', (e) => {
-        const term = e.target.value.toLowerCase();
-        renderLanguageList(LANGUAGES.filter(l => l.name.toLowerCase().includes(term)));
-    });
+    if (elements.languageSearch) {
+        elements.languageSearch.addEventListener('input', (e) => {
+            const term = e.target.value.toLowerCase();
+            renderLanguageList(LANGUAGES.filter(l => l.name.toLowerCase().includes(term)));
+        });
+    }
 }
 
 function renderLanguageList(list) {
@@ -56,8 +60,12 @@ function renderLanguageList(list) {
     });
 }
 
-elements.openLanguageBtn.addEventListener('click', () => elements.languageModal.classList.remove('hidden'));
-elements.closeLanguageBtn.addEventListener('click', () => elements.languageModal.classList.add('hidden'));
+if (elements.openLanguageBtn) {
+    elements.openLanguageBtn.addEventListener('click', () => elements.languageModal.classList.remove('hidden'));
+}
+if (elements.closeLanguageBtn) {
+    elements.closeLanguageBtn.addEventListener('click', () => elements.languageModal.classList.add('hidden'));
+}
 
 // Simulation Mode
 const MODES = ["Standard", "Chaos", "Strict", "Lazy", "Genius"];

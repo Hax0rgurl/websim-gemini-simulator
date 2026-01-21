@@ -26,6 +26,7 @@ export const elements = {
     menuBtn: document.getElementById('menu-btn'),
     mobileMenuBtn: document.getElementById('mobile-menu-btn'),
     mobileSettingsBtn: document.getElementById('mobile-settings-btn'),
+    headerSimBtn: document.getElementById('header-sim-btn'),
     sidebarLeft: document.getElementById('sidebar-left'),
     sidebarRight: document.getElementById('sidebar-right'),
     tempSlider: document.getElementById('temp-slider'),

@@ -21,10 +21,23 @@
 .project-selector {
     display: flex;
     align-items: center;
-    gap: 4px;
+    gap: 8px;
     font-size: 14px;
-    color: var(--text-secondary);
+    color: var(--text-primary);
     cursor: pointer;
+    background: var(--surface-color);
+    border: 1px solid var(--studio-border);
+    padding: 8px 16px;
+    border-radius: 8px;
+    transition: all 0.2s;
+    height: 40px;
+    margin-left: 12px;
+}
+.project-selector:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: var(--text-secondary);
+    transform: translateY(-1px);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
 }
 
 .btn-api-key {
@@ -204,18 +217,27 @@
 
 .run-button {
     background-color: var(--accent-color);
-    color: #000;
+    color: #003366;
     border: none;
-    border-radius: 4px;
-    padding: 6px 16px;
-    font-weight: 600;
-    font-size: 13px;
+    border-radius: 20px;
+    padding: 8px 24px;
+    font-weight: 700;
+    font-size: 14px;
     cursor: pointer;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
+    text-transform: none;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: transform 0.1s, opacity 0.2s;
 }
-
+.run-button::before {
+    content: "▶";
+    font-size: 10px;
+}
 .run-button:hover { opacity: 0.9; }
+.run-button:active {
+    transform: scale(0.95);
+}
 
 /* Custom User List Item Override for Sidebar */
 .user-item {

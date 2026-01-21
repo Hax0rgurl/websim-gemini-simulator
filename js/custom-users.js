@@ -105,15 +105,18 @@ export function openEditUserModal(user) {
 
 // Setup Event Listeners logic moved to initUserMenu for reliability
 
-// Setup Event Listeners for Custom Users form
-elements.openCreateUserBtn.addEventListener('click', () => {
+function openCreateModal() {
     elements.userModal.classList.add('hidden');
     editingUserId = null;
-    elements.createUserModalTitle.innerText = "Create Custom User";
-    elements.createCustomUserBtn.innerText = "Create";
+    elements.createUserModalTitle.innerText = "New Simulation";
+    elements.createCustomUserBtn.innerText = "Start Simulation";
     resetCreateUserForm();
     elements.createUserModal.classList.remove('hidden');
-});
+}
+
+// Setup Event Listeners for Custom Users form
+if (elements.openCreateUserBtn) elements.openCreateUserBtn.addEventListener('click', openCreateModal);
+if (elements.headerSimBtn) elements.headerSimBtn.addEventListener('click', openCreateModal);
 
 elements.closeCreateUserBtn.addEventListener('click', () => elements.createUserModal.classList.add('hidden'));
 

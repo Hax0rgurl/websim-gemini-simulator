@@ -100,9 +100,9 @@ export async function generateUserMessage(retryCount = 0) {
         let frequencyPenalty = 0.4;
         
         if (state.simulationMode === 'Chaos') {
-            temperature = 1.8; // Maximum chaos
-            presencePenalty = 2.0;
-            frequencyPenalty = 2.0;
+            temperature = 1.35; // Controlled chaos (avoid gibberish)
+            presencePenalty = 0.8;
+            frequencyPenalty = 0.8;
         }
 
         const completion = await window.websim.chat.completions.create({ 

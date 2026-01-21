@@ -27,8 +27,9 @@ function initControls() {
     }
     
     // Model Selector
-    const MODELS = ["GPT-4o Mini", "Gemini 1.5 Pro", "Gemini 1.5 Flash", "GPT-4o"];
+    const MODELS = ["GPT-5 Mini (Free)", "Gemini 1.5 Pro", "Gemini 1.5 Flash", "GPT-4o"];
     if (elements.modelSelector) {
+        elements.modelSelector.innerText = MODELS[0]; // Set default
         elements.modelSelector.addEventListener('click', () => {
              const current = elements.currentModelText.innerText;
              let idx = MODELS.indexOf(current);

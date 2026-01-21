@@ -13,33 +13,31 @@
 <body>
 
     <div class="app-container">
-        <!-- Header Section with separated Action Bar -->
+        <!-- Header Section -->
         <div class="header-section">
             <header class="top-bar">
-                <button class="header-menu-btn" id="menu-btn" title="Open Simulation Menu">
-                    <span data-icon="menu"></span>
-                </button>
-                <div class="logo-area">
-                    <span class="gemini-text">Gemini</span>
-                    <button id="open-sim-btn" style="background: linear-gradient(135deg, #FF9A9E 0%, #FECFEF 99%, #FECFEF 100%); color: #000; border: none; padding: 6px 12px; border-radius: 16px; font-weight: 600; font-size: 13px; cursor: pointer; margin-left: 12px; box-shadow: 0 0 10px rgba(255, 154, 158, 0.3);">
-                        Simulations
+                <div class="header-left">
+                    <button class="icon-btn" id="menu-btn" title="Simulations Menu">
+                        <span data-icon="menu"></span>
                     </button>
+                    <span class="gemini-text">Gemini</span>
                     <div class="connection-status" title="Simulator Engine: Gemini 1.5 Pro">
                         <span class="status-dot"></span>
                         <span class="status-text">Live</span>
                     </div>
                 </div>
-                <div class="icon-btn" id="settings-btn" title="Settings" data-icon="settings"></div>
-                <div class="profile-icon">
-                    <!-- User avatar (Simulated Player's account) -->
-                    <div class="avatar-circle">G</div>
+                
+                <div class="header-right">
+                    <button class="header-pill-btn" id="community-btn" title="Community Feed">
+                        Community
+                    </button>
+                    <div class="icon-btn" id="settings-btn" title="Settings" data-icon="settings"></div>
+                    <div class="profile-icon">
+                        <!-- User avatar (Simulated Player's account) -->
+                        <div class="avatar-circle">G</div>
+                    </div>
                 </div>
             </header>
-            
-            <!-- New Action Section (Grouped Buttons) -->
-            <div class="action-bar">
-                <button class="community-btn" id="community-btn" style="flex: 1;">Community</button>
-            </div>
         </div>
 
         <!-- Chat Area -->

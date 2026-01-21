@@ -24,7 +24,6 @@ export const elements = {
     chatScrollArea: document.getElementById('chat-scroll-area'),
     startChipsContainer: document.getElementById('start-chips'),
     menuBtn: document.getElementById('menu-btn'),
-    openSimBtn: document.getElementById('open-sim-btn'),
     userModal: document.getElementById('user-modal'),
     closeModalBtn: document.getElementById('close-modal-btn'),
     userListContainer: document.getElementById('user-list'),

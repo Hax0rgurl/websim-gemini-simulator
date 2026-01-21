@@ -27,7 +27,7 @@
 .send-button svg { fill: #000; }
 .send-button:active { transform: scale(0.9); }
 
-.community-btn, .create-user-header-btn {
+.create-user-header-btn {
     color: #000;
     border: none;
     padding: 8px 16px;
@@ -37,20 +37,6 @@
     cursor: pointer;
     transition: transform 0.2s, box-shadow 0.2s;
     white-space: nowrap;
-}
-
-.community-btn { background: linear-gradient(135deg, #a4f6a5 0%, #4caf50 100%); }
-.community-btn:hover { transform: scale(1.05); box-shadow: 0 0 10px rgba(76, 175, 80, 0.3); }
-
-#open-sim-btn {
-    animation: pulse-subtle 3s infinite;
-    font-weight: 700;
-}
-
-@keyframes pulse-subtle {
-    0% { transform: scale(1); }
-    50% { transform: scale(1.02); box-shadow: 0 0 15px rgba(255, 154, 158, 0.4); }
-    100% { transform: scale(1); }
 }
 
 .action-btn-primary {
